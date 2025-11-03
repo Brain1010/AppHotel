@@ -6,24 +6,21 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="{StaticResource Gray400}">
     <VerticalStackLayout VerticalOptions="CenterAndExpand">
-        <Label Text="Suíte Super Luxo"
+        <Label Text="{Binding QuartoSelecionado.Descricao}"
                TextColor="{StaticResource Primary}"
                FontFamily="Kalam"
                FontSize="40"
                HorizontalTextAlignment="Center"/>
 
         <Frame Margin="10">
-            <HorizontalStackLayout>
-                <HorizontalStackLayout>
-                    <Label Text="Adultos: " />
-                    <Label Text="2" TextColor="{StaticResource Primary}" />
-                </HorizontalStackLayout>
-                    <Label Text="Crianças: " />
-                    <Label Text="1" TextColor="{StaticResource Primary}" />
-                <HorizontalStackLayout>
-                    
-                </HorizontalStackLayout>
-            </HorizontalStackLayout>
+            <Grid ColumnDefinitions="*, *"
+                  RowDefinitions="*, *" >
+                <Label Grid.Row="0" Grid.Column="0" Text="Adultos: " />
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding QtdAdultos}" TextColor="{StaticResource Primary}" />
+
+                <Label Grid.Row="0" Grid.Column="1" Text="Crianças: " />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding QtdCriancas}" TextColor="{StaticResource Primary}"/>
+            </Grid>
         </Frame>
 
         <Frame Margin="10" >
@@ -33,16 +30,20 @@
                 <Label Grid.Row="0" Grid.Column="1" Text="Check-out:" />
                 <Label Grid.Row="0" Grid.Column="2" Text="Estadia:" />
 
-                <Label Grid.Row="1" Grid.Column="0" Text="27/05/2028:" />
-                <Label Grid.Row="1" Grid.Column="1" Text="30/05/2028:" />
-                <Label Grid.Row="1" Grid.Column="2" Text="3" />
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding DataCheckIn, StringFormat='{}{0:dd/MM/yyyy}'}" 
+                       TextColor="{StaticResource Primary}"/>
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding DataCheckOut, StringFormat='{}{0:dd/MM/yyyy}'}" 
+                       TextColor="{StaticResource Primary}"/>
+                <Label Grid.Row="1" Grid.Column="2" Text="{Binding Estadia}" 
+                       TextColor="{StaticResource Primary}"/>
             </Grid>
         </Frame>
 
         <Frame Margin="10">
             <HorizontalStackLayout>
-                <Label Text="Valor Total:" />
-                <Label Text="R$ 800,00" />
+                <Label Text="Valor Total: " />
+                <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'}" 
+                       TextColor="{StaticResource Primary}"/>
             </HorizontalStackLayout>
         </Frame>
 
