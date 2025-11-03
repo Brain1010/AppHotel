@@ -7,7 +7,7 @@ namespace AppHotel
         {
             InitializeComponent();
 
-            MainPage = new AppShell();
+            MainPage = new NavigationPage(new Views.ContratacaoHospedagem());
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
@@ -15,7 +15,7 @@ namespace AppHotel
             var window = base.CreateWindow(activationState);
 
             window.Width = 350;
-            window.Height = 550;
+            window.Height = 650;
 
             return window;
         }
